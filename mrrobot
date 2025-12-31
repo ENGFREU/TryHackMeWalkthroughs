@@ -1,0 +1,180 @@
+# TryHackMe — Mr Robot  
+## Web Security & Misconfiguration Analysis
+
+### Platform
+TryHackMe (Authorized Training Environment)
+
+### Category
+Web Security / Enumeration / Security Analysis
+
+### Difficulty
+Medium
+
+---
+
+## 1. Executive Summary
+This lab simulates a vulnerable web environment inspired by the *Mr. Robot* theme.
+The primary goal is to demonstrate how multiple small misconfigurations,
+when combined, can lead to full system compromise.
+
+The room emphasizes **enumeration, correlation, and poor security hygiene**
+rather than advanced exploitation techniques.
+
+---
+
+## 2. Threat Model Overview
+### Assets
+- Web application (CMS)
+- User credentials
+- Server file system
+- System privileges
+
+### Attacker Assumptions
+- No prior credentials
+- No internal access
+- External network access only
+
+### Attack Surface
+- Public-facing web services
+- CMS authentication interfaces
+- Exposed configuration files
+
+---
+
+## 3. Initial Enumeration & Attack Surface Analysis
+Early analysis showed that the system exposed multiple services,
+with the web application being the most prominent attack vector.
+
+Indicators suggested:
+- Use of a popular CMS
+- Lack of proper access restrictions
+- Public exposure of sensitive resources
+
+This highlights a common real-world issue:
+**default configurations left unprotected**.
+
+---
+
+## 4. Information Disclosure Weaknesses
+One of the key weaknesses demonstrated in this lab was **information disclosure**.
+
+Examples included:
+- Publicly accessible metadata files
+- References to non-public directories
+- Disclosure of internal naming conventions
+
+Such information significantly lowers the barrier for attackers
+by eliminating guesswork.
+
+---
+
+## 5. Credential Exposure & Handling Issues
+Rather than brute-forcing credentials, the lab demonstrated how:
+- Credentials can be leaked indirectly
+- Encoded data is often mistaken for “secure storage”
+- Poor operational security enables unauthorized access
+
+This reinforces that **encoding ≠ encryption**.
+
+---
+
+## 6. CMS (WordPress) Security Analysis
+The identified CMS instance suffered from multiple weaknesses:
+- Exposed authentication interface
+- Weak credential management
+- Insufficient access control
+
+These issues allowed authenticated access without the need for
+advanced exploitation techniques.
+
+---
+
+## 7. Post-Authentication Security Gaps
+After authentication, the system showed:
+- Excessive permissions
+- Poor separation of privileges
+- Sensitive files accessible to non-privileged users
+
+This violates the **Principle of Least Privilege** and enables
+lateral movement within the system.
+
+---
+
+## 8. Attack Chain (High-Level)
+This lab followed a realistic attack progression:
+
+1. External reconnaissance
+2. Information disclosure
+3. Credential discovery
+4. Authenticated access
+5. Privilege escalation through misconfiguration
+
+Each step alone is minor, but combined they result in full compromise.
+
+---
+
+## 9. OWASP Top 10 Mapping
+The issues demonstrated align with several OWASP Top 10 categories:
+
+- A02: Cryptographic Failures
+- A05: Security Misconfiguration
+- A07: Identification and Authentication Failures
+- A01: Broken Access Control
+
+---
+
+## 10. Risk Assessment
+If deployed in a real-world environment, the identified weaknesses could lead to:
+- Unauthorized system access
+- Data exposure
+- Complete system takeover
+
+The overall risk level would be considered **High** due to:
+- Ease of exploitation
+- Lack of monitoring
+- Chained vulnerabilities
+
+---
+
+## 11. Defensive Recommendations
+To mitigate the demonstrated risks:
+
+- Remove sensitive paths from public files
+- Harden CMS configurations
+- Enforce strong credential policies
+- Apply least privilege principles
+- Monitor authentication and file access events
+
+---
+
+## 12. Lessons Learned
+This lab reinforces that:
+- Most compromises start with simple mistakes
+- Enumeration is often more powerful than exploitation
+- Security failures are usually cumulative, not singular
+
+---
+
+## 13. Skills Demonstrated
+- Web security analysis
+- Threat modeling
+- Enumeration methodology
+- Security misconfiguration identification
+- Defensive security thinking
+- Professional documentation
+
+---
+
+## 14. Conclusion
+The *Mr Robot* room effectively demonstrates how poor security practices
+and misconfigurations can lead to full system compromise without
+advanced attack techniques.
+
+This write-up focuses on **understanding why the attack chain works**,
+rather than reproducing it.
+
+---
+
+## Disclaimer
+This document is for educational purposes only.
+No real systems were targeted and no unauthorized actions were performed.
